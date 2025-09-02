@@ -1,0 +1,104 @@
+% !TEX root = ../Cursus.tex
+\documentclass[../Cursus.tex]{subfiles}
+
+\begin{document}
+\section{Meer eigenschappen CFG's}
+
+\subsection{Pumping lemma's}
+
+\subsubsection{Pumping lemma voor CFG's}
+\hlbox{eender waar in de string}
+
+\begin{itemize}
+    \item Aanname: CFG is in Chomsky Normal Form (CNF)
+    \item We nemen het laagste voorkomen van een variabele (die we \(A\) noemen) die nog eens terugkomt. De lengte van die
+          subboom is dan \(n + 1\):
+          \begin{itemize}
+            \item \(n\) variabelen (die elk maar één keer voorkomen)
+            \item \(1\): de herhaling van \(A\)
+          \end{itemize}
+          Het aantal bladeren in die subboom is dan maximaal \(2^{n}\) (omdat elke variabele 2 kinderen kan hebben - CNF).
+    \item We genereren het woord \(uvxyz\)
+          \begin{itemize}
+            \item \(u\) en \(z\): de bladeren rond de eerste \(A\)
+            \item \(x\): de token die gegenereerd wordt door de herhaling van \(A\)
+            \item \(\mathtcbox{|vxy| \leq m}\)
+            \item \(\mathtcbox{|vy| \geq 1}\): \(v\) en \(y\) zijn niet beide leeg. \(A\) wordt herhaald, dus er moet nog een tweede variabele zijn in CNF.
+            \item \(|vxy| \leq 2^n\), want maximum \(2^n\) bladeren in de subboom
+          \end{itemize}
+     \item Aangezien de grammatica context-vrij is, kunnen we:
+            \begin{itemize}
+                \item de deelboom die begint met het \textit{laagste voorkomen die herhaald wordt} van
+                      \(A\) vervangen door enkel de herhaling van \(A\): \(uv^0xy^0z\)
+                \item de hele deelboom nog eens herhalen vóór de herhaling van \(A\): \(uv^2xy^2z\)
+            \end{itemize}
+\end{itemize}
+
+\subsubsection{Pumping lemma voor lineaire CFG's}
+\hlbox{aan de uiteinden}
+
+\begin{itemize}
+    \item Afleidingsboom is lineair: lange lijn van alle variabelen onder elkaar, want max 1 var per
+          productie. Links en rechts van elke variabele staan enkel tokens.
+    \item \(k \in \mathbb{N}\): maximum grootte van RHS \\
+          \(\forall (A \to x): |x| \leq k\)
+    \item in een boom van diepte \(n\) kunnen we maximaal \(n \times k\) tokens produceren.
+    \item Stel \(m = k |V|\): dan hebben we minstens één variabele die zich herhaalt.
+    \item \(uv\) bevindt zich in de eerste \(m\) letters van het woord \\
+          \(yz\) bevindt zich in de laatste \(m\) letters van het woord \\
+          Per niveau kunnen we maximum \(k\) tokens genereren, en de eerste herhaling gebeurt 
+          maximaal na \(|V|\) niveaus: \(k |V| = m\)
+          \begin{itemize}
+            \item \(|uv| \leq m\)
+            \item \(|yz| \leq m\)
+            \item \(|uvyz| \leq m\), want \(uv + yz\) is het maximum aantal tokens geproduceerd
+          \end{itemize}
+\end{itemize}
+
+
+\subsection{Sluitingseigenschappen CFGs}
+
+\begin{itemize}
+    \item Gesloten onder:
+        \begin{itemize}
+            \item Unie: \(S \to S_1 \mid S_2\)
+            \item Concatenatie: \(S \to S_1 S_2\)
+            \item Ster: \(S \to S_1 S \mid \lambda\)
+            \item Reguliere intersectie (CFG \(\cap\) Regulier = CFG): we kunnen een npda bouwen die
+                  de npda voor de CFG en de dfa voor de reguliere taal combineert. Voor twee
+                  CFGs kan dit niet omdat we dan twee stacks nodig hebben.
+        \end{itemize}
+    \item \textbf{Niet} gesloten onder:
+        \begin{itemize}
+            \item Intersectie
+                  \begin{itemize}
+                        \item \(L_1 = (a^n b^n) c^*\): concatenatie twee context-vrije talen
+                        \item \(L_2 = a^* (b^n c^n)\): concatenatie twee context-vrije talen
+                        \item \(L_1 \cap L_2 = a^n b^n c^n\): niet context-vrij
+                  \end{itemize}
+            \item Complement
+                  \begin{itemize}
+                        \item Want \(L_1 \cap L_2 = \overline{\overline{L_1} \cup \overline{L_2}}\): niet context-vrij
+                  \end{itemize}
+        \end{itemize}
+\end{itemize}
+
+
+\subsection{Beslisbaarheid CFGs}
+
+\begin{itemize}
+    \item Ledigheid: is de taal leeg?
+          \begin{itemize}
+            \item Verwijder alle nutteloze variabelen
+            \item Variabelen over? Niet leeg.
+          \end{itemize}
+    \item Eindigheid
+          \begin{itemize}
+            \item Verwijder \(\lambda\), unit, en nutteloze variabelen
+            \item Bouw dependency graph
+            \item Indien lus: niet eindig
+          \end{itemize}
+    \item Equivalentie: zijn twee CFG's equivalent? Hier bestaan geen algoritmes voor!
+
+\end{itemize}
+\end{document}

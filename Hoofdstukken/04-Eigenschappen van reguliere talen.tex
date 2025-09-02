@@ -1,0 +1,49 @@
+% !TEX root = ../Cursus.tex
+\documentclass[../Cursus.tex]{subfiles}
+
+\begin{document}
+\section{Eigenschappen van reguliere talen}
+
+\subsection{Eigenschappen van geslotenheid}
+
+\(L_1\) en \(L_2\) zijn reguliere talen.
+
+\begin{itemize}
+    \item \(L_1 \cup L_2\) is regulier.\\
+          \(\exists \text{ regexes } r_1, r_2: L_1 = L(r_1), L_2 = L(r_2) \Rightarrow L_1 \cup L_2 = L(r_1 + r_2)\)
+    \item \(\overline{L_1} = \Sigma^* \setminus L_1\) is regulier. \\
+          \(M_1 = (Q, \Sigma, \delta, q_0, F)\) is dfa voor \(L_1\) \\
+          \(M_1' = (Q, \Sigma, \delta, q_0, Q \setminus F)\) is dfa voor \(\overline{L_1}\)
+    \item \(L_1 \cap L_2 = \overline{\overline{L_1} \cup \overline{L_2}}\) is regulier.
+    \item \(L_1 \setminus L_2 = \overline{\overline{L_1} \cup L_2}\) is regulier.
+\end{itemize}
+
+\subsection{Beslisbaarheid}
+
+\begin{itemize}
+    \item \(w \in L\)? \\
+          Bestaat er een pad \(w\) in \(M\)?
+    \item Eindigheid \\
+          Gegeven een pad voor \(w\) in \(M\), zitten er lussen in?
+    \item \(L\) is leeg? \\
+          Bestaat er een pad in \(M\)?
+\end{itemize}
+
+\subsection{Pumping lemma voor reguliere talen}
+
+\(\exists m > 0: \forall w:\)\\
+\indent als \(|w| \geq m\)\\
+\indent dan \(\exists x y z: |y| \geq 1 \land w=xyz \land |xy| \leq m \land \forall i: xy^iz \in L\)
+\\[0.5em]
+\(M = (Q, \Sigma, \delta, q_0, F) = \) dfa voor \(L\) \\
+\(w \in L\) en \(|w| = n > |Q| = m\) \\
+Dan \(w = a_1a_2\dots a_n\) is een pad.
+
+\[
+    \underbracket{q_0 \xrightarrow{a_1} q_1 \xrightarrow{a_2} q_2 \xrightarrow{a_3} \dots \xrightarrow{a_n} q_n}_{n+1 > m + 1 > m \quad (q_0 + n \text{ overgangen})} \text{ met } q_n \in F
+\]
+Pigeon Hole Principle: \(n + 1 > m\), dus minstens één \(q_i\) wordt herhaald 
+\[
+    q_0 \xrightarrow{a_1} q_1 \xrightarrow{} \dots \xrightarrow{} q_k \xrightarrow{} \dots \xrightarrow{} q_k \xrightarrow{} \dots \xrightarrow{a_n} q_n
+\]
+\end{document}

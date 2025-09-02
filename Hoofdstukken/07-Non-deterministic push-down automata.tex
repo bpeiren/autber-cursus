@@ -1,0 +1,82 @@
+% !TEX root = ../Cursus.tex
+\documentclass[../Cursus.tex]{subfiles}
+
+\begin{document}
+\section{Non-deterministic push-down automata}
+
+\subsection*{NFA}
+\begin{align*}
+    &M=(Q,\Sigma,\delta,q_0,F) \\
+    &\delta:\;Q\times(\Sigma\cup\{\lambda\})\to 2^{Q}
+\end{align*}
+
+\subsection*{NPDA}
+\begin{align*}
+    &M=(Q,\Sigma,\mathtcbox{\Gamma},\delta,q_0,\mathtcbox{z},F) \\
+    &\delta:\;Q\times(\Sigma\cup\{\lambda\})\times\Gamma\;\to\;\{S\subseteq Q\times\Gamma^{*}\mid S\text{ finite}\}
+\end{align*}
+\begin{itemize}
+    \item $\Gamma$: stack alfabet
+    \item $z\in\Gamma$: stack startsymbool
+\end{itemize}
+
+\[
+\delta(q,a,b) = (q',g)
+\]
+
+\begin{itemize}
+    \item in state \(q\), lees symbool \(a\), top van de stack is \(b\)
+    \item resultaat is state \(q'\) en stack inhoud \(g\) \quad $g\in\Gamma^{*}$
+\end{itemize}
+
+Als de stack leeg is, loopt de npda vast.
+
+\vspace{1em}
+\begin{proof}[\(\forall \text{ CFG } G: \exists \text{ npda } M: L(M) = L(G)\)]
+    \marginnote{\warnicon}
+    \leavevmode
+    \begin{itemize}
+        \item Veronderstel:
+            \begin{itemize}
+                \item \(\lambda \not\in L(G)\)
+                \item \(G\) in Greibach Normal Form (GNF)
+                    \[ A \to aV_1 \dots V_n \]
+                    \(
+                        Q = \{q_0, q_1, q_f\} \quad
+                        \Sigma = T \quad
+                        \Gamma = V \cup \{z\} \quad
+                        F = \{q_f\}
+                    \)
+            \end{itemize}
+        \item Bewijs:
+            \begin{itemize}
+                \item \(\forall uv: (q_0, uv, z) \vdash^* (q_1, v, \overset{\rightarrow}{V}z) \iff S \Rightarrow^* u\overset{\rightarrow}{V}\)
+                \item \(u = \lambda\)
+                    \[(q_0, v, z) \vdash^* (q_1, v, \overset{\rightarrow}{V}z) \iff S \Rightarrow^* \overset{\rightarrow}{V}\]
+                    In Greibach moet elke productie een token produceren, dus dit kan enkel voor \(\overset{\rightarrow}{V} = S\)
+                \item \(u = wa\)
+                    \begin{itemize}
+                        \item \((q_0, wav, z) \vdash^* (q_1, v, \overset{\rightarrow}{V}z) \)
+                        \item \(\underbracket{(q_0, wav, z) \vdash^* (q_1, av, A\overset{\rightarrow}{W}z)} \vdash^* \underbrace{(q_1, v, \overset{\rightarrow}{V}z)} \quad \overset{\rightarrow}{V} = V_1\dots V_n \overset{\rightarrow}{W}\)
+                        \item \(\overbracket{S \Rightarrow^* wA\overset{\rightarrow}{W}}^{\text{IH voor }w} \Rightarrow \overbrace{waV_1\dots V_n\overset{\rightarrow}{W}}\)
+                    \end{itemize}
+            \end{itemize}
+        \item Dit volstaat want:
+            \begin{itemize}
+                \item \(M \text{ accepteert } u \iff (q_0, u, z) \vdash^* (q_f, \lambda, z) \iff (q_0, u, z) \vdash^* (q_1, \lambda, z)\)
+                \item \(G \text{ genereert } w \iff S \Rightarrow^* u\)
+            \end{itemize}
+    \end{itemize}
+    
+
+
+\end{proof}
+
+\subsection{dpda}
+
+Verschil met dfa:
+\begin{itemize}
+    \item maximum één overgang per combinatie (state, input symbool, stack top)
+    \item \(\lambda\)-overgangen (enkel als er niet ook de mogelijk is om invoer te consumeren)
+\end{itemize}
+\end{document}

@@ -1,0 +1,87 @@
+% !TEX root = ../Cursus.tex
+\documentclass[../Cursus.tex]{subfiles}
+
+\begin{document}
+\section{Eigenschappen van eindige automaten}
+
+nfa \(\to\) dfa:
+
+\begin{itemize}
+    \item eindigheid: een eindig aantal paren
+    \item juistheid:
+        \begin{itemize}
+            \item de gemarkeerde paren zijn onderscheidbaar: het zijn net die paren die we markeren
+            \item alle onderscheidbare paren zijn gemarkeerd: zie bewijs
+        \end{itemize}
+\end{itemize}
+
+\begin{proof}[Markeer-algoritme markeert alle distinguishable pairs]
+    \leavevmode
+    \begin{itemize}
+        \item Zij $(p,q)$ een onderscheidbaar paar, dan \\
+              \(\exists v: \delta^*(p,v)\in F\) en \(\delta^*(q,v)\notin F\) (of omgekeerd).
+        \item Bewijs via inductie over \(|v|\), dat \((p,q)\) gemarkeerd wordt na \(|v|\) 
+              iteraties van het algoritme.
+                \begin{itemize}
+                    \item Als \(|v|=0\), dan \((p, q)\) initieel gemarkeerd.
+                    \item Als \(|v|>0\), dan \(v = aw\).
+                            \begin{itemize}
+                                \item Zij \(p' = \delta(p,a)\) en \(q' = \delta(q,a)\). 
+                                \item Dan \(\delta^*(p',w)\in F\) en \(\delta^*(q',w)\notin F\). 
+                                \item Dus (IH): \((p',q')\) gemarkeerd na \(|v|-1\) iteraties, en 
+                                      dus wordt \((p,q)\) gemarkeerd na \(|v|\) iteraties.
+                            \end{itemize}
+                \end{itemize}
+    \end{itemize}
+    
+
+    \begin{figure}[h!]
+        \centering
+        \begin{tikzpicture}[node distance=1.6cm, every node/.style={circle, font=\small, minimum size=2em}]
+            \node[draw] (p) {$p$};
+            \node[draw, right=of p] (pp) {$p'$};
+            \node[fill=black, right=of pp] (acc) {};
+
+            \node[draw, below=1.6cm of p] (q) {$q$};
+            \node[draw, right=of q] (qq) {$q'$};
+            \node[draw, right=of qq] (rej) {};
+
+            \draw[->] (p) -- node[above] {$a$} (pp);
+            \draw[->, dashed] (pp) -- node[above] {$w$} (acc);
+            \draw[->, dashed, bend right] (p) to (acc);
+
+            \draw[->] (q) -- node[above] {$a$} (qq);
+            \draw[->, dashed] (qq) -- node[above] {$w$} (rej);
+            \draw[->, dashed, bend left] (q) to node[above] {$v$} (rej);
+        \end{tikzpicture}
+    \end{figure}
+\end{proof}
+
+\begin{proof}[\(L(M) = L(\hat{M})\)]
+    \begin{flalign*}
+        &v \in L(M) \\
+        &\iff \text{pad } q_0 \xrightarrow{a_0} \ldots \xrightarrow{a_n} q_f \text{ eindigt in } q_f \in F &\\
+        &\iff \text{pad } \overline{q_0} \xrightarrow{a_0} \ldots \xrightarrow{a_n} \overline{q_f} & \\
+        &\qquad\quad\text{ en } \overline{q_f} \in \hat{F} \\
+        &\iff v \in L(\hat{M})
+    \end{flalign*}
+\end{proof}
+
+\needspace{4\baselineskip}
+\begin{proof}[\(\hat{M}\) is minimaal]
+    \leavevmode
+    \begin{itemize}
+        \item Alle states in \(\hat{M}\) zijn bereikbaar vanaf \(\hat{q}_0\).
+        \item Voor elke state \(\hat{q}_i\) bestaat er een woord \(w_i\) zodat 
+              \(\delta^*(\hat{q}_0, w_i) = \hat{q}_i\).
+        \item \(M'\) heeft minder states, dus voor sommige \(k\) en \(l\):
+              \[\delta_{M'}^{*} (q_0', w_k) = \delta_{M'}^{*} (q_0', w_l)\]
+        \item \(\hat{q}_k \neq \hat{q}_l\), dus onderscheidbaar:
+                \begin{itemize}
+                    \item \(\exists v: \delta^*(\hat{q}_k, v) \in \hat{F}\) en \(\delta^*(\hat{q}_l, v) \notin \hat{F}\) (of omgekeerd).
+                    \item aangezien \(\delta_{M'}^{*} (q_0', w_k) = \delta_{M'}^{*} (q_0', w_l)\) zal
+                          \(M'\) beide woorden accepteren of beide woorden verwerpen.
+                \end{itemize}
+    \end{itemize}
+\end{proof}
+\end{document}

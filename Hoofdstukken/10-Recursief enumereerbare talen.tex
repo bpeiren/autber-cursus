@@ -1,0 +1,43 @@
+% !TEX root = ../Cursus.tex
+\documentclass[../Cursus.tex]{subfiles}
+
+\begin{document}
+\section{Recursief enumereerbare talen}
+
+\begin{tabular}{cc}
+    \(\exists\) TM \(M\)           & \(L\)                   \\ \hline
+    \(M\) \textbf{aanvaardt} \(L\) & recursief enumereerbaar \\ 
+    \(M\) \textbf{beslist} \(L\)   & recursief \, (\(L\) en \(\overline{L}\) R.E.) \\
+\end{tabular}
+
+\subsection{Context-sensitive grammatica's}
+
+\begin{align*}
+    v &\to w
+    \\[1em]
+    v \in (V \cup T)^+ &\quad w \in (V \cup T)^*
+    \\[1em]
+    \quad |v| &\leq |w|
+\end{align*}
+
+\noindent
+Normaalvorm: 
+\[
+    xAy \to xvy
+\]
+
+\noindent
+Als \(x = y = \lambda\), hebben we een context-vrije taal. Dus:
+\begin{center}
+    context-vrije talen \(\subsetneq\) context-sensitieve talen
+\end{center}
+
+\(a^nb^nc^n\) is context-sensitief, maar niet context-vrij:
+\begin{align*}
+    &S \to abc \mid aAbc & \\
+    &Ab \to bA           & A \text{ gaat naar rechts} \\
+    &Ac \to Bbcc         & A \text{ creëert bij aankomst } B \text{ en } bc \\
+    &bB \to Bb           & B \text{ gaat naar links} \\
+    &aB \to aa \mid aaA  & B \text{ creëert bij aankomst } a \text{ en eventueel } A
+\end{align*}
+\end{document}

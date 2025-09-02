@@ -1,0 +1,101 @@
+% !TEX root = ../Cursus.tex
+\documentclass[../Cursus.tex]{subfiles}
+
+\begin{document}
+\section{Eigenschappen van CFGs}
+
+\begin{itemize}
+    \item verwijder useless variables / productions
+            \begin{itemize}
+                \item onbereikbare symbolen
+                    \begin{align*}
+                        &S \to aS \mid \lambda \\
+                        &\mathtcbox{B \to bB \mid \lambda}
+                    \end{align*}
+                \item eindigen niet
+                    \begin{align*}
+                        &S \to aS \mid aB \mid \lambda \\
+                        &B \to bB
+                    \end{align*}
+                    inclusief alle producties die \(B\) bevatten
+            \end{itemize}
+            \begin{enumerate}%[label=Stap \arabic*), leftmargin=*, nosep]
+                \item \textbf{backwards} vanaf zinnen:\\
+                      aan useful productions \(U\) alle productions toevoegen van de vorm \(A \to \overset{\rightarrow}{x}\) met \(\overset{\rightarrow}{x} \in (T \cup U)\)
+                \item \textbf{forwards} vanaf \(S\):\\
+                      dependency graph opbouwen: welke variabelen leiden tot welke andere variabelen. Verwijder uit \(U\) alle variabelen die niet vanuit \(S\) bereikt kunnen worden.
+            \end{enumerate}
+            Na deze twee stappen:
+            \begin{itemize}
+                \item elke \(X \in U\) is useful, want is door stap 1 geraakt
+                \item elke nuttige variabele \(X \in U\), want alle nuttige variabelen die vanuit \(S\) bereikt kunnen worden, hebben stap 2 overleefd.
+            \end{itemize}
+    
+    \item verwijder \(\lambda\)-producties
+            \begin{align*}
+                \begin{array}{lcl}
+                    S \to aAb              &             & S \to aAb \mid \mathtcbox{ab} \\
+                    A \to aAb \mid \lambda & \Rightarrow & A \to aAb \mid \mathtcbox{ab} \\
+                \end{array}
+            \end{align*}
+    \item verwijder unit productions \(A \to B\)
+            \begin{align*}
+                    &S \to Aa \mid \mathtcbox{B} \\
+                    &B \to \mathtcbox{A} \mid bb \\
+                    &A \to a \mid bc \mid \mathtcbox{B} \\
+            \end{align*}
+            Unit dependencies van \textit{enkel} de unit producties:
+            \begin{center}
+                \begin{tikzpicture}[node distance=2.5cm,>=stealth, circle]
+                    % Nodes
+                    \node[draw, circle] (S) {\textbf{S}};
+                    \node[draw, circle, right of=S] (B) {\textbf{B}};
+                    \node[draw, circle, right of=B] (A) {\textbf{A}};
+                    % Edges
+                    \draw[->, thick] (S) -- (B);
+                    \draw[->, thick, bend left=30] (B) to (A);
+                    \draw[->, thick, bend left=30] (A) to (B);
+                \end{tikzpicture}
+            \end{center}
+            \begin{align*}
+                    &S \rightsquigarrow B: S \to Aa \mid \mathtcbox{bb} \\
+                    &S \rightsquigarrow A: S \to Aa \mid bb \mid \mathtcbox{a \mid bc} \\
+                    &A \rightsquigarrow B: A \to a \mid bc \mid \mathtcbox{bb} \\
+                    &B \rightsquigarrow A: B \to bb \mid \mathtcbox{a \mid bc} \\
+            \end{align*}
+\end{itemize}
+
+\needspace{6\baselineskip}
+\noindent
+Proces:
+\begin{enumerate}
+    \item \(\lambda\) verwijderen
+    \item unit-productions verwijderen
+    \item useless symbols verwijderen
+\end{enumerate}
+Normaalvormen
+\begin{itemize}
+    \item Chomsky Normal Form (CNF)
+            \begin{itemize}
+                \item alle producties van de vorm \(A \to BC\) of \(A \to a\)
+                \item \(S \to \lambda\) is toegelaten als \(\lambda \in L(G)\)
+            \end{itemize}
+          Grammatica omzetten naar CNF:
+            \begin{enumerate}
+                \item \(\lambda\) verwijderen
+                \item unit-productions verwijderen
+                \item \(> 1\) token: vervangen door variabele
+                \item \(> 2\) variabelen: vervangen door variabele
+            \end{enumerate}
+        \textbf{CYK parsing algoritme voor Chomsky grammatica's.}
+        \begin{itemize}
+            \item Een parsing tree bottom-up opbouwen over toenemende lengte.
+            \item Afzonderlijke tokens bekijken (= lengte 1): via welke variabelen kunnen deze produceren?
+            \item Vervolgens combinaties van tokens bekijken (\(1-2, 2-3, \dots\)): via welke variabelen kunnen deze samen geproduceerd worden?
+            \item Verder gaan tot het hoogste niveau: lengte \(n\) (de volledige string). Als \(S\) deze kan produceren, zit het woord in de grammatica.
+        \end{itemize}
+        \(O(n^2)\) subsets \(\times O(n)\) stappen per subset \( = O(n^3)\)
+    \item Greibach Normal Form \\
+        \(A \to a\overset{\rightarrow}{B}\): precies één token, en 0+ variabelen
+\end{itemize}
+\end{document}

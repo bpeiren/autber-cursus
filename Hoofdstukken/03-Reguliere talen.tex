@@ -1,0 +1,73 @@
+% !TEX root = ../Cursus.tex
+\documentclass[../Cursus.tex]{subfiles}
+
+\begin{document}
+\section{Reguliere talen}
+
+\begin{itemize}
+    \item regex \(\to\) nfa
+            \begin{itemize}
+                \item voor een kleinere regex \(r\) bestaat er een nfa \(M(r)\)
+                    \item \(r + s\): 
+                    \begin{center}
+                        \includegraphics[width=0.6\textwidth]{assets/automaton_union.png}
+                    \end{center}
+                \item \(r . s\): 
+                \begin{center}
+                    \includegraphics[width=0.7\textwidth]{assets/automaton_concat.png}
+                \end{center}
+                \item \(r^*\): 
+                \begin{center}
+                    \includegraphics[width=0.7\textwidth]{assets/automaton_star.png}
+                \end{center}
+            \end{itemize}
+    \item nfa \(M \to\) regex: maak van \(M\) een GTG. Haal tussenliggende toestanden weg en
+          voeg de overgangen samen. Herhaal dit tot er slechts twee toestanden over zijn. De
+          regex kan afgelezen worden op de overgang ertussen.
+          \begin{itemize}
+            \item Zet de NFA om zodat er precies één eindtoestand is.
+            \item Maak van de GTG een complete GTG.
+            \item Zolang er meer dan twee toestanden zijn:
+                \begin{itemize}
+                    \item Kies een toestand \(s\) die geen begin- of eindtoestand is.
+                    \item Voor elke twee toestanden \(p, q\) met \(p \neq s\) en \(q \neq s\), verwijder \(s\) als tussenliggende toestand tussen \(p\) en \(q\).
+                    \item Verwijder niet-verbonden toestand \(s\).
+                \end{itemize}
+            \item Lees de reguliere expressie af uit de GTG met twee toestanden.
+          \end{itemize}
+\end{itemize}
+
+\begin{proof}[Rechtslineaire grammatica's beschrijven precies regulieren talen]
+    \marginnote{\warnicon}
+    \leavevmode
+    \begin{itemize}
+        \item \(\subseteq\) Laat G een rechtslineaire grammatica zijn. We bewijzen dat L(G) regulier is.
+              \begin{itemize}
+                \item \(G = (V, \Sigma, S, P)\) is een rechtslineaire grammatica.
+                \item Producties in \(G\) hebben de vorm \(X \to wY\) of \(X \to w\).
+                \item Maak een GTG met:
+                      \begin{itemize}
+                        \item \(Q = V \cup \{V_f\}\)
+                        \item \(F = \{V_f\}\)
+                        \item \(q_0 = S\)
+                        \item bogen zijn de producties
+                      \end{itemize}
+                \item We maken een nfa die equivalent is met deze GTG: tussenliggende states toevoegen
+                \item de sentential forms \(S \Rightarrow^* wX\) komen overeen met paden \(S \overset{w}{\to} X\)
+              \end{itemize}
+
+        \item \(\supseteq\) Laat L een reguliere taal zijn. We bewijzen dat er een rechtslineaire grammatica G bestaat met L(G) = L.
+              \begin{itemize}
+                \item Neem de dfa voor \(L\) en maak een grammatica:
+                      \begin{itemize}
+                        \item \(V = Q\)
+                        \item \(S = q_0\)
+                        \item Producties \(X \to aY\) voor elke overgang \(X \overset{a}{\to} Y\)
+                        \item Voor elke \(Z \in F\), voeg \(Z \to \lambda\) toe.
+                      \end{itemize}
+                \item de sentential forms \(S \Rightarrow^* wX\) komen overeen met paden \(S \overset{w}{\to} X\)
+              \end{itemize}
+              
+    \end{itemize}
+\end{proof}
+\end{document}

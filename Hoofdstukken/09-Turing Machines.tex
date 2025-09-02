@@ -1,0 +1,100 @@
+% !TEX root = ../Cursus.tex
+\documentclass[../Cursus.tex]{subfiles}
+
+\begin{document}
+\section{Turing Machines}
+
+\begin{itemize}
+    \item \(\delta(q, a)\) kan ongedefinieerd zijn. De TM stopt dan.
+    \item toestanden in \(F\) kunnen geen opvolgers hebben
+    \item \(\delta(q, a) \in F\): TM accepteert invoer
+    \item \(\delta(q, a) \not\in F\): TM weigert invoer
+    \item \(\delta(s_0, a) = (s_1, b, R)\)
+            \begin{itemize}
+                \item TM bevindt zich in toestand \(s_0\) en leest \(a\) van de tape
+                \item TM gaat naar toestand \(s_1\), schrijft \(b\) op de tape en beweegt de kop naar rechts
+            \end{itemize}
+\end{itemize}
+
+\noindent
+\textbf{Instantaneous description:} \(xs_0aybb\)
+
+\begin{itemize}
+    \item \(x\): de inhoud links van de kop
+    \item \(s_0\): de huidige toestand
+    \item \(a\): het huidige symbool
+    \item \(ybb\): de inhoud rechts van de kop
+\end{itemize}
+
+\noindent
+\textbf{Transducers}\\
+Een transducer is een Turingmachine die niet alleen een invoer accepteert, 
+maar ook een uitvoer genereert. De uitvoer kan worden gezien als een functie van de invoer.
+
+TM \(M\) implementeert een functie \(f: D \to R\) als 
+\[\forall w \in D, q_0w \vdash_M^* q_f\hat{w} = f(w) \text{ en } q_f \in F\]
+
+Functie \(f\) is \textbf{Turing berekenbaar} als er een TM \(M\) is die \(f\) implementeert.
+
+\subsection{Varianten}
+
+Deze varianten kunnen gesimuleerd worden met een gewone TM.
+
+\begin{itemize}
+    \item Twee machines \(M_1\) en \(M_2\) zijn equivalent als \(L(M_1) = L(M_2)\)
+    \item Twee klassen van machines \(\mathcal{C}_1\) en \(\mathcal{C}_2\) zijn equivalent als
+            \begin{itemize}
+                \item voor elke \(M_1\) in \(\mathcal{C}_1\) is er een equivalente \(M_2 \in \mathcal{C}_2\)
+                \item voor elke \(M_2\) in \(\mathcal{C}_2\) is er een equivalente \(M_1 \in \mathcal{C}_1\)
+            \end{itemize}
+\end{itemize}
+
+
+\subsubsection{TM-with-stay}
+
+\(\delta: Q \times \Gamma \to Q \times \Gamma \times \{L, R, S\}\)
+\\[1em]
+\(\delta(q_i, a) = (q_j, b, S)\)
+\\[1em]
+Simuleren met een gewone TM:
+
+\begin{itemize}
+    \item \(\delta(q_i, a) = (\hat{q}_j, b, R)\)
+    \item \(\delta(\hat{q}_j, x) = (q_j, x, L) \quad \forall x\)
+\end{itemize}
+
+
+\subsubsection{Semi-infinite tape}
+
+Aan één kant is de tape begrenst. Hier kan toch een oneindige tape mee gesimuleerd worden. De waarden
+\textit{rechts} van de kop worden op de oneven posities geschreven. De waarden \textit{links} van de
+kop worden op de even posities geschreven. Bij het naar links of rechts bewegen van de kop, worden
+telkens twee posities opgeschoven. Wanneer de kop van de oneven posities naar links beweegt ``over''
+de grens, wordt de kop op positie 2 gezet om zo de overgang te maken.
+
+
+\subsubsection{Multi-tape TM}
+
+Meerdere tapes met elk een eigen kop
+            \begin{itemize}
+                \item equivalent met gewone TMs
+                \item equivalent met multi-track TMs (meerdere sporen, één kop)
+\end{itemize}
+
+
+\subsubsection{Niet-deterministische TM}
+
+\(\delta: Q \times \Gamma \to 2^{Q \times \Gamma \times \{L, R\}}\)
+
+\begin{itemize}
+    \item Alleen nuttig voor acceptors: voor functies willen we de uitvoer op voorhand kunnen voorspellen
+    \item NTM \textbf{aanvaardt} taal \(L\) als het precies alle strings \(w \in L\) accepteert
+    \item NTM \textbf{beslist} taal \(L\) als het \(L\) accepteert en alle uitvoeringen voor \(w \notin L\) eindigen
+\end{itemize}
+
+
+\subsubsection{Linear bounded automaton}
+
+\(\Gamma\) bevat symbolen \([ \;]\) die de grenzen aangeven.
+
+\end{document}
